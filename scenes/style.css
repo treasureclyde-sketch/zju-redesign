@@ -30,3 +30,10 @@
 .study-tools .phase{margin-right:auto}
 .study-tools button{font-size:inherit}
 @media(max-width:550px){.lab-head{font-size:12px}.study-media .viewer canvas{aspect-ratio:1.12}.explain{position:relative;padding:0 5% 5%;background:none;min-height:94px}.study-tools{gap:10px}}
+.chosen .field-art[data-model=heart]{width:49%;right:0;aspect-ratio:auto;display:grid;place-items:center}
+.chosen .field-art[data-model=heart] canvas{position:absolute;inset:0;object-fit:contain}
+.chosen .field-art[data-model=heart] .trace{object-fit:fill;top:23%;height:54%;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 32%,transparent 43%,transparent 57%,#000 68%,#000 87%,transparent)}
+@media(max-width:650px){
+ #finder .study-title.chosen:has([data-model=heart]){height:auto;flex-direction:column;align-items:center;padding:18px 0 4px;gap:4px}
+ .chosen .field-art[data-model=heart]{position:relative;width:100%;height:clamp(150px,48vw,210px)}
+}

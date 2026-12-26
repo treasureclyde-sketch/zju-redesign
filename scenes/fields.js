@@ -157,25 +157,44 @@ function circuit(c,t){
    }
    if(failed||navigator.connection?.saveData||reduced.matches)return
    try{
-    renderer??=import('../engine26.js').then(m=>m.studio(660))
+    renderer??=import('../engine27.js').then(m=>m.studio(660))
     const studio=await renderer
     if(id!==version)return
     const mesh=await studio.load(key)
     if(id!==version)return
     let x=0,y=0,t=0,last=0,slow=0
+    let trace
+    if(key==='heart'){
+     const strip=document.createElement('canvas')
+     strip.width=1200;strip.height=260;strip.className='trace'
+     art.append(strip)
+     const ctx=strip.getContext('2d')
+     const path=new Path2D()
+     for(let i=0;i<1800;i++){
+      const phase=(i%400)/400
+      const bump=(at,w)=>Math.exp(-(((phase-at)/w)**2))
+      path.lineTo(i,130-14*bump(.105,.037)+14*bump(.227,.014)-94*bump(.26,.012)+39*bump(.298,.019)-27*bump(.55,.085))
+     }
+     trace=t=>{
+       ctx.clearRect(0,0,1200,260)
+       ctx.save();ctx.translate(-400*(t*1.2%1),0)
+       ctx.shadowBlur=12;ctx.shadowColor='#76ffe5';ctx.lineWidth=3;ctx.strokeStyle='#90f9e2'
+       ctx.stroke(path);ctx.restore()
+     }
+    }
     function draw(now){
      if(id!==version)return
      if(!last||now-last>=30){
       if(last&&now-last>130)slow++
       else slow=Math.max(0,slow-1)
       if(slow>=6){
-       if(key==='turbine'){studio.compact();slow=0}
+       if(key==='turbine'||key==='heart'){studio.compact();slow=0}
        else {failed=true;stop();return}
       }
       if(last)t+=Math.min(.08,(now-last)/1000)
       last=now
       x+=(dx-x)*.14;y+=(dy-y)*.14
-      studio.draw(key,mesh,t,x,y)
+      studio.draw(key,mesh,t,x,y);trace?.(t)
      }
      frame=requestAnimationFrame(draw)
     }
@@ -206,8 +225,9 @@ function circuit(c,t){
   document.querySelector('#reset').addEventListener('click',refresh)
   document.addEventListener('visibilitychange',run)
   reduced.addEventListener('change',run)
-  if(new URLSearchParams(location.search).get('field')==='Engineering'){
-   field.value='Engineering'
+  const requested=new URLSearchParams(location.search).get('field')
+  if(Object.hasOwn(fields,requested)){
+   field.value=requested
    field.dispatchEvent(new Event('input',{bubbles:true}))
    requestAnimationFrame(()=>document.querySelector('#finder').scrollIntoView({behavior:'instant'}))
   }else refresh()
