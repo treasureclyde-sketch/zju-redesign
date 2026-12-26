@@ -1,0 +1,214 @@
+/* One upright type system across the prospectus. */
+:root {
+  --serif: ZJSerif, Georgia, serif;
+}
+body {
+  font-family: Plex, sans-serif;
+  font-weight: 400;
+  line-height: 1.45;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 480;
+  letter-spacing: -0.034em;
+  line-height: 1.065;
+}
+:is(
+    h1,
+    h2,
+    h3,
+    .ad-lead h1,
+    .study-intro h1,
+    .time-story h2,
+    .r-topic h1,
+    .day-stamp h2
+  )
+  em {
+  font: inherit;
+  letter-spacing: inherit;
+}
+:is(.tag, .view-name, .photo-credit, .time-frames figcaption, .action) {
+  font-family: Plex, sans-serif;
+}
+header nav a {
+  font-weight: 500;
+}
+body #hero #title h1 {
+  font-size: clamp(80px, min(9.1vw, 15.7svh), 182px);
+  font-weight: 470;
+  line-height: 0.99;
+  letter-spacing: -0.039em;
+  text-shadow: none;
+}
+#hero .rail-left,
+#hero .view-name {
+  font-size: clamp(14px, 1.07vw, 20px);
+}
+#hero .landscape:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0613298a, transparent 76%);
+}
+#hero .view-name {
+  margin: 0;
+}
+#hero .rail-left {
+  gap: 24px;
+}
+#hero .hero-links {
+  margin-top: clamp(30px, 3.5vw, 64px);
+}
+#hero .pick-view {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+#hero .view-name span {
+  font-weight: 500;
+}
+.ad-cover .ad-lead h1 {
+  font-size: min(6.52vw, 148px);
+  line-height: 1;
+  letter-spacing: -0.039em;
+}
+.ad-book .ad-binding strong {
+  font-size: 12.35cqw;
+  font-weight: 520;
+  letter-spacing: -0.038em;
+}
+.ad-book .ad-print {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-size: 5.3cqw;
+}
+.ad-stack [data-book="0"]:not(.foremost) .ad-binding strong {
+  font-size: 9.5cqw;
+}
+.ad-guide:not(.foremost) .ad-binding strong {
+  font-size: 11.6cqw;
+  letter-spacing: -0.036em;
+}
+.ad-book .ad-binding {
+  padding-top: 7.35%;
+}
+.r-topic h1 {
+  font-size: clamp(68px, min(8.4vw, 14svh), 174px);
+  line-height: 1;
+  letter-spacing: -0.038em;
+  font-weight: 440;
+}
+.study-intro h1,
+.welcome-text h2,
+.day-stamp h2,
+.city-text h2,
+.research-window h2,
+.archive-lead h1 {
+  font-weight: 450;
+  letter-spacing: -0.038em;
+  line-height: 1.02;
+}
+.research-window {
+  background: #050612;
+  min-height: clamp(485px, 44vw, 870px);
+  padding: 8vw 7.5%;
+}
+.research-window .field {
+  inset: 0 0 0 auto;
+  width: 70%;
+  background: #010107;
+}
+.research-window .field img {
+  object-position: 52% 55%;
+}
+.research-window:before {
+  background:
+    linear-gradient(
+      90deg,
+      #040615 0%,
+      #040615 30%,
+      rgba(4, 6, 21, 0.82) 40%,
+      transparent 69%
+    ),
+    linear-gradient(transparent 72%, #050616ac);
+}
+.research-window .photo-credit {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.research-window h2 {
+  font-size: clamp(52px, 6.7vw, 139px);
+}
+.research-window p {
+  max-width: min(36ch, 38vw);
+}
+@media (max-width: 900px) {
+  .ad-cover .ad-lead h1 {
+    font-size: 6.55vw;
+  }
+}
+@media (max-width: 760px) {
+  body #hero #title h1 {
+    font-size: min(16.8vw, 11.8svh);
+    letter-spacing: -0.036em;
+  }
+  #hero .hero-links {
+    margin-top: 27px;
+  }
+  #hero .rail-left {
+    gap: 5px;
+  }
+  #hero .view-name {
+    font-size: clamp(11px, 3.25vw, 15px);
+  }
+  #hero .landscape:first-child img {
+    object-position: 24% 50%;
+  }
+  .r-topic h1 {
+    font-size: min(16vw, 9svh);
+  }
+  .research-window {
+    min-height: clamp(615px, 92svh, 796px);
+    align-content: end;
+    padding: 305px 7% 88px;
+  }
+  .research-window .field {
+    width: 100%;
+    height: 64%;
+  }
+  .research-window:before {
+    background: linear-gradient(transparent 22%, #04061575 43%, #040615 63%);
+  }
+  .research-window p {
+    max-width: 37ch;
+    font-size: 16px;
+  }
+  .research-window .photo-credit {
+    right: auto;
+    left: 7%;
+    font-size: 11px;
+    text-align: left;
+    bottom: 28px;
+  }
+  .research-window h2 {
+    font-size: 12.3vw;
+  }
+}
+@media (max-width: 740px) {
+  .ad-cover .ad-lead h1 {
+    font-size: clamp(40px, min(13.6vw, 7.9svh), 76px);
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  body #hero #title h1 {
+    font-size: 13svh;
+  }
+  #hero .hero-links {
+    margin-top: 16px;
+  }
+  #hero .view-name {
+    font-size: 12px;
+  }
+}

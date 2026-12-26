@@ -1,0 +1,330 @@
+#r-lab {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  background: #02142d;
+  min-height: max(700px, 100svh);
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 1fr auto;
+  padding: clamp(108px, 9vw, 165px) 0 0;
+}
+.r-scene,
+.r-image,
+.r-scene:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.r-scene {
+  z-index: -1;
+}
+.r-image {
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 0.72s var(--ease);
+}
+.r-image[aria-hidden="true"] {
+  opacity: 0;
+}
+.r-scene:after {
+  content: "";
+  background:
+    linear-gradient(90deg, #001329f2, #001329ba 36%, #041b3638 73%),
+    linear-gradient(
+      180deg,
+      #00132dd9,
+      transparent 33%,
+      #03162b21 62%,
+      #00142bef
+    );
+}
+.r-topic {
+  align-self: center;
+  padding: 3vw 0 4vw 7.2vw;
+  position: relative;
+  z-index: 1;
+}
+.r-topic .tag {
+  margin: 0 0 clamp(25px, 2.8vw, 58px) 0.25em;
+}
+.r-topic .tag:before {
+  background: var(--gold);
+}
+.r-topic h1 {
+  font-size: clamp(72px, min(9.3vw, 15svh), 180px);
+  font-weight: 360;
+  white-space: nowrap;
+  line-height: 0.94;
+  text-wrap: nowrap;
+}
+.r-topic p {
+  color: white;
+  max-width: 37ch;
+  margin: 1.5vw 0 0.25em 0.24em;
+  font-size: clamp(17px, 1.32vw, 25px);
+}
+.r-topic .action {
+  gap: 24px;
+  margin-left: 0.25em;
+  min-height: 46px;
+}
+#r-lab .action:hover {
+  color: var(--gold);
+}
+.r-strip {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.35vw 7.2vw 2.7vw;
+  gap: 16px 28px;
+  border-top: 1px solid #ffffff50;
+}
+.r-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 3vw;
+}
+.r-actions button {
+  gap: 0.9em;
+  font-size: clamp(16px, 1.33vw, 24px);
+  font-weight: 500;
+  min-height: 55px;
+  position: relative;
+  padding: 1.5vw 0;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.r-actions button:is(:hover, [aria-pressed="true"]) {
+  color: var(--gold);
+}
+.r-actions button:before {
+  position: absolute;
+  inset: -1px 0 auto;
+  content: "";
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.56s var(--ease);
+  transform-origin: left;
+}
+.r-actions [aria-pressed="true"]:before {
+  transform: scaleX(1);
+}
+.r-actions small {
+  font-size: 0.74em;
+  letter-spacing: 0.035em;
+}
+.r-illustration {
+  font-size: clamp(12px, 0.94vw, 16px);
+  color: #e7ecf0;
+  text-align: right;
+  line-height: 1.45;
+  text-shadow: 0 1px 5px #00142e;
+}
+.r-illustration:hover {
+  text-decoration: underline;
+}
+#r-study {
+  padding: clamp(66px, 8vw, 162px) 7.2% 0;
+}
+.r-paper {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 7%;
+}
+.r-text h2 {
+  font-size: clamp(44px, 4.7vw, 103px);
+  line-height: 1.04;
+}
+.r-lab-photo {
+  margin: 0;
+}
+.r-lab-photo img {
+  aspect-ratio: 1.5;
+  height: auto;
+  width: 100%;
+}
+.r-lab-photo figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.r-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block: 1px solid #bfcbd3;
+  padding: clamp(20px, 2.3vw, 52px) 0;
+  margin-top: clamp(40px, 6vw, 120px);
+  gap: 30px;
+}
+.r-bottom .action {
+  margin: 0;
+}
+.r-next {
+  gap: 3vw;
+  align-items: center;
+  text-align: left;
+}
+.r-next small {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 11px;
+}
+.r-next span span {
+  font: 400 clamp(30px, 2.65vw, 64px)/1 ZJSerif;
+  letter-spacing: -0.03em;
+}
+.r-next svg {
+  width: 32px;
+  height: 32px;
+  transition: translate 0.4s var(--ease);
+}
+.r-next:hover svg {
+  translate: 8px;
+}
+@media (max-width: 1050px) {
+  .r-topic p {
+    font-size: 16px;
+  }
+  .r-paper {
+    gap: 5%;
+  }
+  .r-text h2 {
+    font-size: 40px;
+  }
+}
+@media (max-width: 760px) {
+  #r-lab {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    min-height: max(100svh, 635px);
+    padding: 82px 6% 0;
+  }
+  .r-image {
+    object-position: 69% 50%;
+  }
+  .r-scene:after {
+    background: linear-gradient(
+      180deg,
+      #01152de0,
+      transparent 24%,
+      #031830d9 54%,
+      #01152d 94%
+    );
+  }
+  .r-topic {
+    align-self: end;
+    padding: 116px 0 14px;
+  }
+  .r-topic .tag {
+    margin-bottom: 18px;
+    font-size: 10px;
+  }
+  .r-topic h1 {
+    font-size: clamp(52px, min(17vw, 9svh), 83px);
+  }
+  .r-topic h1 {
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .r-topic p {
+    font-size: 15px;
+    max-width: 39ch;
+    line-height: 1.48;
+    margin-top: 12px;
+  }
+  .r-topic .action {
+    font-size: 15px;
+    margin-top: 6px;
+  }
+  .r-strip {
+    margin: 10px 0 20px;
+    display: block;
+  }
+  .r-actions {
+    gap: 6vw;
+  }
+  .r-actions button {
+    font-size: clamp(13px, 3.65vw, 18px);
+    gap: 0.56em;
+  }
+  .r-illustration {
+    text-align: left;
+    font-size: 11px;
+  }
+  .r-paper {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    align-items: stretch;
+  }
+  .r-text h2 {
+    font-size: clamp(39px, 10vw, 62px);
+  }
+  #r-study {
+    padding: 60px 6% 0;
+  }
+  .r-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .r-next {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+@media (max-width: 365px) {
+  .r-actions button {
+    font-size: 13px;
+  }
+  .r-actions {
+    gap: 4vw;
+  }
+  .r-topic h1 {
+    font-size: 46px;
+  }
+  .r-topic p {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #r-lab *,
+  #r-study * {
+    transition: none !important;
+  }
+}
+.r-illustration svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+}
+
+.r-topic {
+  grid-column: 1;
+  grid-row: 1;
+}
+.r-strip {
+  grid-row: 2;
+}
+.r-text p {
+  max-width: 52ch;
+}
+.r-lab-photo div {
+  overflow: hidden;
+}
+@media (min-width: 761px) {
+  .r-image:first-child {
+    object-position: 50% 49%;
+  }
+}

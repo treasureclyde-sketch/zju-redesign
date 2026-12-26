@@ -1,0 +1,12 @@
+.art-bg,.artifact{position:absolute;pointer-events:none;opacity:0;transition:opacity .17s}
+.art-bg{inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(var(--tone),.77),#05182af5 88%)}
+.artifact{top:42%;left:50%;translate:-50% -50%;width:min(100%,clamp(305px,44svh,610px));aspect-ratio:1;scale:.87;filter:drop-shadow(0 14px 13px #0005)}
+.artifact:before,.artifact canvas{content:'';position:absolute;inset:0;width:100%;height:100%}
+.artifact:before{background:var(--poster) center/contain no-repeat}
+.artifact.live:before{display:none}
+.unfolded .art-bg,.unfolded .artifact{opacity:1;scale:1;transition:opacity .4s .12s,scale .8s var(--ease) .12s}
+@media(max-width:840px){
+ .art-bg,.artifact{opacity:1;scale:1}
+ .artifact{width:min(100%,clamp(175px,28svh,320px));top:39%}
+}
+@media(prefers-reduced-motion:reduce){.study-panel .artifact,.study-panel .art-bg{transition:none}}

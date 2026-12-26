@@ -1,0 +1,25 @@
+@font-face{font-family:Xihu;src:url(assets/westlake.ttf) format('truetype');font-display:swap}
+#west-lake{position:relative;isolation:isolate;width:100%;aspect-ratio:2.4;background:#edd8b1;color:#152f32;overflow:hidden}
+#west-lake .scroll-art,#west-lake canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#west-lake .scroll-art{object-fit:cover;object-position:64% 50%;animation:xihu-breath 24s ease-in-out infinite alternate paused;transform-origin:70% 70%}
+#west-lake.moving .scroll-art{animation-play-state:running}
+@keyframes xihu-breath{to{transform:scale(1.045)}}
+.lake-poem{position:absolute;top:13%;left:8%;width:max-content}
+.inscription{display:flex;align-items:center;gap:.17em;font:normal 5vw/1 Xihu,serif}
+.inscription span{writing-mode:vertical-rl;font-size:.265em;line-height:1.1;padding:.11em .03em;background:#a7341a;color:#ffedc4;outline:1px solid #a7341a;outline-offset:1px;transform:rotate(3deg)}
+#west-lake h2{font:400 6.35vw/1 var(--serif);letter-spacing:-.054em;margin:.14em 0 .2em}
+#west-lake blockquote{font:400 clamp(17px,1.65vw,38px)/1.34 var(--serif);margin:0;text-wrap:balance}
+#west-lake cite{display:block;margin-top:1.4em;font:550 clamp(11px,.83vw,18px)/1.4 Plex,sans-serif;text-transform:uppercase;letter-spacing:.145em}
+#west-lake button{position:absolute;right:3.6%;bottom:7%;width:44px;height:44px;display:grid;place-items:center;color:#16302e;background:#f9eccbb5;border:1px solid #283b3399;border-radius:50%}
+#west-lake button:hover{background:#f9eccb}
+@media(max-width:1000px) and (min-width:761px){#west-lake{aspect-ratio:2.04}.lake-poem{top:10%;left:6%}}
+@media(max-width:760px){
+ #west-lake{aspect-ratio:.77;min-height:520px;max-height:720px;background:#eed5b1 url(assets/xihu.webp) left top/290% auto no-repeat}
+ #west-lake .scroll-art{top:auto;height:64%;object-position:76% center;mask-image:linear-gradient(transparent,#000 17%)}
+ .lake-poem{left:7%;top:6%}
+ .inscription{font-size:clamp(42px,10vw,66px)}
+ #west-lake h2{font-size:clamp(52px,12vw,74px)}
+ #west-lake blockquote{font-size:clamp(17px,4.2vw,24px)}
+ #west-lake cite{font-size:10px;margin-top:.9em}
+ #west-lake button{bottom:3%;right:5%}
+}

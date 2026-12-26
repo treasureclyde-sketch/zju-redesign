@@ -1,0 +1,68 @@
+#port{display:grid;grid-template-columns:39fr 61fr;align-items:center;background:radial-gradient(ellipse at 72% 50%,#196578,#093550 45%,#061f38 76%);padding:5vw 3vw 5vw 7vw;color:white;gap:1vw}
+#port .tag{color:var(--gold)}
+#port h2,#ink h2{font-size:clamp(46px,5.1vw,110px);letter-spacing:-.045em;line-height:.99;margin:.35em 0}
+.manifest p,#ink p{max-width:39ch;font-size:clamp(16px,1.24vw,24px);line-height:1.5}
+.manifest p{color:#d8e6ef}
+.loads{margin:2em 0 1em}
+.loads>*{display:grid;width:100%;grid-template-columns:1.5fr .8fr .76fr 22px;align-items:center;text-align:left;border-bottom:1px solid #fff3;min-height:46px;font-size:clamp(15px,1.15vw,24px)}
+.loads div{color:#b1ccd9;font-size:14px;min-height:32px}
+.loads button span:first-child:before{content:'';display:inline-block;background:var(--cargo);width:.6em;height:.8em;margin-right:.55em}
+.loads button span:last-child{font-size:22px;text-align:right}
+.loads button:is(:hover,[aria-pressed=true]){color:var(--gold)}
+.loads button:disabled,.shipactions button:disabled{cursor:default;opacity:.6}
+.account{min-height:2.7em;font-size:clamp(15px,1.12vw,24px);color:var(--gold)}
+.shipactions{display:flex;align-items:center;gap:28px}
+.shipactions button{min-height:46px;font-weight:550}
+.sail{background:white;color:#072841;border-radius:32px;padding:0 25px}
+.ocean canvas{display:block;width:100%;cursor:pointer}
+.bill{font-size:15px;text-align:center;color:#d0e4eb}
+.port-link{display:none}
+.study-title:has([data-model=ship]) .port-link{display:inline-flex;font-size:15px;margin-top:2px}
+.chosen .field-art[data-model=ship]{height:auto;width:min(38%,55svh);right:4%;aspect-ratio:11.5/5.6;animation:tide 5s ease-in-out infinite alternate}
+@keyframes tide{to{translate:0 -6px;rotate:1deg}}
+@media(max-width:950px){
+ #port{display:flex;flex-direction:column;align-items:stretch;padding:55px 6%;gap:14px}
+ .manifest{display:contents}
+ #port h2{margin:0}
+ #port h2 br{display:none}
+ .ocean{order:1;margin-inline:-5%}
+ .loads,.account,.shipactions{order:2;margin:0}
+ .account{min-height:1.7em}
+ .ocean canvas{max-width:580px;margin:auto}
+}
+@media(max-width:650px){.study-title:has([data-model=ship]) .port-link{font-size:12px}.chosen .field-art[data-model=ship]{width:43%;right:1%}}
+@media(prefers-reduced-motion:reduce){.chosen .field-art[data-model=ship]{animation:none}}
+#ink{background:radial-gradient(ellipse at 70% 45%,#faf5e6,#efe9db);color:#152d3c;display:grid;grid-template-columns:43fr 57fr;padding:7vw 9vw;gap:5vw;align-items:center;overflow:hidden}
+#ink .tag{color:#99402d}
+#ink h2{margin:.44em 0}
+.ink-square{position:relative;background:#fffaf0;box-shadow:0 14px 36px #43321517,0 2px 5px #43321515;isolation:isolate}
+.ink-square:before{content:'';position:absolute;inset:6%;border:1px solid #ab52374a;background:linear-gradient(#af4c3436,#af4c3436) center/1px 100% no-repeat,linear-gradient(#af4c3436,#af4c3436) center/100% 1px no-repeat,linear-gradient(45deg,transparent 49.9%,#af4c3429 50%,transparent 50.1%),linear-gradient(-45deg,transparent 49.9%,#af4c3429 50%,transparent 50.1%);z-index:-1}
+.ink-square canvas{width:100%;display:block;touch-action:none;cursor:crosshair}
+#ink .pen{position:absolute;height:79%;width:auto;max-width:none;pointer-events:none;transform-origin:50% 99%;translate:-50% -99%;rotate:31deg;filter:drop-shadow(10px 12px 5px #38220942);transition:rotate .26s}
+#ink .pen.down{rotate:22deg}
+.ink-note{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:1em;font-size:15px}
+.ink-note a{font-size:12px;color:#625947}
+.seal{position:absolute;right:4%;bottom:5%;background:#a13421;color:white;font:bold clamp(17px,1.55vw,40px)/1.05 serif;padding:6px;rotate:-6deg;outline:2px solid #a13421;outline-offset:2px}
+.glyphs,.ink-actions{display:flex;gap:1em;align-items:center;margin:1.8em 0}
+.glyphs button{width:clamp(48px,4vw,86px);color:#887e6c;padding:0 3px 7px;border-bottom:2px solid transparent}
+.glyphs svg{width:100%;fill:currentColor}
+.glyphs .written{color:#142534}
+.glyphs button[aria-pressed=true],.glyphs button:hover{color:#a13421;border-bottom-color:currentColor}
+.ink-actions button{min-height:46px;font-size:16px}
+.ink-actions .show{border-radius:30px;background:#122e40;color:white;padding:0 24px}
+.ink-link{position:absolute;right:7%;bottom:9%;font-size:15px;color:#8f3a29;z-index:3}
+@media(max-width:850px){
+ #ink{grid-template-columns:1fr;padding:48px 7%;gap:26px}
+ #ink h2 br{display:none}
+ #ink h2{font-size:clamp(40px,8vw,66px)}
+ .ink-actions{margin-bottom:0}
+ .ink-desk{width:min(100%,480px);margin:auto}
+ .ink-link{font-size:13px;bottom:1%;right:4%}
+ .ink-note{font-size:13px}
+ .ink-note a{font-size:10px}
+}
+@media(max-width:850px){.ink-desk{clip-path:inset(-20px -7vw -40px)}}
+@media(min-width:761px){.ink-link{bottom:auto;top:4%;line-height:2}}
+@media(max-width:760px){.ink-link{bottom:2%;font-size:12px;right:4%}.time-note{align-self:flex-start}}
+#ink .ink-actions button{cursor:pointer}
+#ink .pen{user-select:none}

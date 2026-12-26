@@ -1,0 +1,349 @@
+body[data-page="campuses"] header {
+  position: relative;
+  background: #082842;
+}
+.campus-tour {
+  background: #082842;
+  color: #fff;
+  padding: clamp(26px, 3.5vw, 74px) 6.5% clamp(29px, 3vw, 68px);
+}
+.tour-stage,
+.tour-controls {
+  max-width: 1660px;
+  margin-inline: auto;
+}
+.tour-stage {
+  display: grid;
+  grid-template-columns: 41fr 56fr;
+  gap: 4.4vw;
+  align-items: center;
+}
+.tour-text {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 1vw;
+}
+.tour-text h1 {
+  font-size: min(7.2vw, 137px);
+  letter-spacing: -0.038em;
+  line-height: 1.08;
+}
+.tour-city {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  margin: 1vw 0 2.3vw;
+  font-size: clamp(15px, 1.16vw, 22px);
+  color: #d1e0ec;
+}
+.tour-city [lang] {
+  font:
+    400 1.46em/1.4 "Noto Serif CJK SC",
+    "Songti SC",
+    serif;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+.tour-text p {
+  margin: 0;
+  color: #f2f5f7;
+  font-size: clamp(16px, 1.35vw, 25px);
+  line-height: 1.58;
+  max-width: 36ch;
+}
+.tour-text .action {
+  margin-top: 24px;
+  font-size: clamp(14px, 1.1vw, 21px);
+  line-height: 1.4;
+  color: white;
+}
+.tour-text .action svg {
+  flex: none;
+}
+.tour-landscape {
+  width: 100%;
+  aspect-ratio: 1.48;
+  position: relative;
+  overflow: hidden;
+  background: #173956;
+  touch-action: pan-y;
+  isolation: isolate;
+}
+.tour-landscape img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.tour-controls {
+  display: flex;
+  align-items: center;
+  gap: 4.8vw;
+  margin-top: clamp(32px, 3.2vw, 72px);
+}
+.campus-list {
+  display: flex;
+  flex: 1;
+  gap: 30px;
+  justify-content: space-between;
+  overflow-x: auto;
+  position: relative;
+  scrollbar-width: none;
+}
+.campus-list::-webkit-scrollbar {
+  display: none;
+}
+.campus-list button {
+  flex: none;
+  min-height: 48px;
+  font-size: clamp(16px, 1.25vw, 24px);
+  font-weight: 500;
+  color: #d2dee6;
+  border-bottom: 2px solid transparent;
+  transition:
+    border-color 0.4s,
+    color 0.4s;
+  padding: 0 0 3px;
+}
+.campus-list button[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: currentColor;
+}
+.campus-list button:hover {
+  color: #fff;
+}
+.campus-list button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+.tour-play {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #faf7ef94;
+  border-radius: 50%;
+}
+.tour-play:hover {
+  background: #fff;
+  color: #082842;
+}
+.tour-play svg,
+.reel-play svg {
+  width: 17px;
+  height: 17px;
+}
+#housing {
+  width: 87%;
+  max-width: 1660px;
+  margin: auto;
+  padding: clamp(68px, 7vw, 145px) 0;
+}
+.home-heading {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  justify-content: space-between;
+}
+.home-heading h2,
+body[data-page="campuses"] .album-head h2 {
+  font-size: clamp(42px, 5.2vw, 109px);
+  line-height: 1.08;
+}
+.home-heading .action {
+  margin: 0;
+  flex: none;
+}
+.home-intro {
+  font-size: clamp(16px, 1.32vw, 24px);
+  margin: 17px 0 clamp(32px, 3vw, 62px);
+  color: #475569;
+}
+.home-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2vw;
+}
+.home-photos figure {
+  margin: 0;
+}
+.home-photos figure div {
+  width: 100%;
+  aspect-ratio: 1.48;
+  overflow: hidden;
+}
+.home-photos figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.home-photos h3 {
+  font-size: clamp(27px, 2.4vw, 48px);
+  line-height: 1.15;
+  margin-top: 0.73em;
+}
+.home-photos p {
+  font-size: clamp(15px, 1.12vw, 21px);
+  color: #45586b;
+  margin: 12px 0 0;
+  line-height: 1.57;
+  max-width: 40ch;
+}
+@media (hover: hover) {
+  .home-photos figure:hover img {
+    transform: scale(1.035);
+  }
+}
+body[data-page="campuses"] .album {
+  background: #edf1f3;
+}
+body[data-page="campuses"] :is(.album-head, .reel-end) {
+  margin-inline: 6.5%;
+}
+body[data-page="campuses"] .reel {
+  scroll-padding-left: 6.5vw;
+  padding-inline: 6.5vw;
+  gap: 2vw;
+}
+body[data-page="campuses"] .still {
+  width: calc(83vw / 3);
+}
+body[data-page="campuses"] .still .print-img {
+  width: 100%;
+  aspect-ratio: 1.48;
+}
+body[data-page="campuses"] .album-head h2 {
+  max-width: 73%;
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .tour-stage {
+    min-height: 325px;
+  }
+  .tour-text h1 {
+    font-size: 7vw;
+  }
+  .tour-text p {
+    font-size: 15px;
+  }
+  .tour-controls {
+    gap: 24px;
+  }
+  .campus-list {
+    gap: 18px;
+  }
+  .campus-list button {
+    font-size: 15px;
+  }
+  .tour-text .action {
+    margin-top: 10px;
+  }
+  body[data-page="campuses"] .album-head h2 {
+    max-width: 66%;
+  }
+}
+@media (max-width: 760px) {
+  .campus-tour {
+    padding: 16px 6vw 34px;
+  }
+  .tour-stage {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 25px;
+  }
+  .tour-text {
+    min-height: clamp(240px, 56vw, 300px);
+    padding: 0;
+  }
+  .tour-text h1 {
+    font-size: clamp(45px, 14.5vw, 82px);
+  }
+  .tour-city {
+    margin: 7px 0 13px;
+    font-size: 14px;
+  }
+  .tour-text p {
+    max-width: 53ch;
+    font-size: clamp(15px, 3.95vw, 19px);
+    line-height: 1.5;
+  }
+  .tour-text .action {
+    font-size: 14px;
+    margin: 6px 0 0;
+    padding-block: 8px;
+  }
+  .tour-controls {
+    margin-top: 20px;
+    gap: 15px;
+  }
+  .campus-list {
+    gap: 23px;
+  }
+  .campus-list button {
+    min-height: 45px;
+  }
+  .tour-play {
+    width: 44px;
+    height: 44px;
+  }
+  #housing {
+    width: 88%;
+    padding-block: 55px;
+  }
+  .home-heading {
+    display: contents;
+  }
+  #housing {
+    display: flex;
+    flex-direction: column;
+  }
+  .home-heading h2 {
+    font-size: clamp(39px, 10vw, 64px);
+  }
+  .home-heading .action {
+    order: 4;
+    margin-top: 30px;
+    align-self: flex-start;
+  }
+  .home-intro {
+    margin: 14px 0 26px;
+    line-height: 1.5;
+  }
+  .home-photos {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .home-photos p {
+    margin-top: 6px;
+    max-width: 56ch;
+  }
+  .home-photos h3 {
+    margin-top: 16px;
+  }
+  body[data-page="campuses"] .album-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 24px;
+  }
+  body[data-page="campuses"] .photos-nav {
+    position: static;
+  }
+  body[data-page="campuses"] .album-head h2 {
+    font-size: clamp(35px, 9.7vw, 58px);
+    max-width: 100%;
+  }
+  body[data-page="campuses"] .reel {
+    gap: 5vw;
+  }
+  body[data-page="campuses"] .still {
+    width: 87vw;
+  }
+}
+@media (max-width: 360px) {
+  .tour-text {
+    min-height: 253px;
+  }
+}
